@@ -22,6 +22,10 @@ from app.services.patrol_log import PatrolLogService
 from app.services.training import TrainingService
 from app.services.equip_transfer import EquipTransferService
 from app.services.maintain_record import MaintainRecordService
+from app.services.job_type import JobTypeService
+from app.services.person_qualification import PersonQualificationService
+from app.services.retake_session import RetakeSessionService
+from app.services.retake_booking import RetakeBookingService
 
 SERVICES: dict[str, BaseModuleService] = {
     "equipment": EquipmentService(),
@@ -44,6 +48,10 @@ SERVICES: dict[str, BaseModuleService] = {
     "training": TrainingService(),
     "equip_transfer": EquipTransferService(),
     "maintain_record": MaintainRecordService(),
+    "job_type": JobTypeService(),
+    "person_qualification": PersonQualificationService(),
+    "retake_session": RetakeSessionService(),
+    "retake_booking": RetakeBookingService(),
 }
 
 

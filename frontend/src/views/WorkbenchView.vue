@@ -33,8 +33,18 @@
         <span>{{ field }}</span>
         <input v-model="filters[field]" :data-testid="`filter-${field}`" :placeholder="`按${field}检索`" />
       </label>
+      <label v-if="meta.gapFilter" class="filter-item">
+        <span>{{ meta.gapFilter }}</span>
+        <select v-model="filters[meta.gapFilter]" :data-testid="`filter-${meta.gapFilter}`">
+          <option value="">全部任务</option>
+          <option value="是">仅看培训缺项</option>
+        </select>
+      </label>
       <button class="btn" data-testid="query" type="submit">查询</button>
       <button class="btn ghost" data-testid="reset" type="button" @click="resetFilters">重置条件</button>
+      <button v-if="meta.gapFilter" class="btn" type="button" data-testid="open-gap-panel" @click="$router.push('/training-gaps')">
+        培训缺项定位
+      </button>
     </form>
 
     <table class="data-table">

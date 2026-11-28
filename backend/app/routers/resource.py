@@ -32,10 +32,14 @@ def list_entries(
     size: int = Query(default=20, ge=1, le=200),
 ) -> PageResult[dict]:
     service = require_service(module)
+    allowed = set(service.LIST_FIELDS)
+    # 领域服务自定义的虚拟筛选字段（如巡检任务的「培训缺项」）
+    for extra in getattr(service, "EXTRA_FILTERS", ()):  # pragma: no branch - 兼容无该属性的服务
+        allowed.add(extra)
     filters = {
         key: value.strip()
         for key, value in request.query_params.items()
-        if key in service.LIST_FIELDS and value.strip()
+        if key in allowed and value.strip()
     }
     items, total = service.list_entries(
         filters=filters, keyword=keyword, status=status, page=page, size=size)
@@ -50,10 +54,13 @@ def export_entries(
     status: str | None = Query(default=None),
 ) -> StreamingResponse:
     service = require_service(module)
+    allowed = set(service.LIST_FIELDS)
+    for extra in getattr(service, "EXTRA_FILTERS", ()):  # pragma: no branch - 兼容无该属性的服务
+        allowed.add(extra)
     filters = {
         key: value.strip()
         for key, value in request.query_params.items()
-        if key in service.LIST_FIELDS and value.strip()
+        if key in allowed and value.strip()
     }
     items, _ = service.list_entries(
         filters=filters, keyword=keyword, status=status, page=1, size=1_000_000)

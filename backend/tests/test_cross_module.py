@@ -222,9 +222,21 @@ class TestOtherModules:
         store = _reload_all()
         from app.services import service_for
         svc = service_for("patrol_task")
-        entry, msg = svc.run_action(2, "签到巡检")
+        # 任务3（王五，机修工持证）签到成功
+        entry, msg = svc.run_action(3, "签到巡检")
         assert entry is not None
         assert entry["status"] == "巡检中"
+
+    def test_patrol_task_check_in_blocked_without_qualification(self):
+        """缺培训资质的待签到任务，签到被资格校验拦下并提示走培训缺项。"""
+        store = _reload_all()
+        from app.services import service_for
+        svc = service_for("patrol_task")
+        # 任务2：李四缺电工证
+        entry, msg = svc.run_action(2, "签到巡检")
+        assert entry is None
+        assert "签到校验失败" in msg
+        assert "电工" in msg
 
     def test_spare_part_borrow(self):
         store = _reload_all()

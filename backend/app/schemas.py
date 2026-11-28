@@ -29,3 +29,16 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+
+
+class GapReceiptPayload(BaseModel):
+    task_id: int
+    person: str | None = None
+
+
+class BookingSubmitPayload(BaseModel):
+    session_id: int
+
+
+class BookingHandoverPayload(BaseModel):
+    target_person: str | None = None
